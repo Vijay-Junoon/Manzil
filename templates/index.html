@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manzil - Company Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:wght@600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        try {
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "on-tertiary-fixed-variant": "#683b2b",
+                            "inverse-primary": "#ffb4a3",
+                            "on-error": "#ffffff",
+                            "background": "#fdf9f4",
+                            "surface-tint": "#a03f29",
+                            "on-background": "#1c1c19",
+                            "primary-container": "#c0573e",
+                            "surface-container-high": "#ebe8e3",
+                            "surface-container-lowest": "#ffffff",
+                            "tertiary": "#835241",
+                            "secondary": "#805600",
+                            "surface-container-low": "#f7f3ee",
+                            "on-primary": "#ffffff",
+                            "surface-container-highest": "#e6e2dd",
+                            "outline-variant": "#ddc0ba",
+                            "secondary-fixed-dim": "#fdba49",
+                            "tertiary-fixed": "#ffdbcf",
+                            "inverse-surface": "#31302d",
+                            "on-primary-fixed-variant": "#812914",
+                            "primary": "#a03f28",
+                            "tertiary-fixed-dim": "#f8b8a2",
+                            "on-surface": "#1c1c19",
+                            "error": "#ba1a1a",
+                            "on-secondary-container": "#704b00",
+                            "on-primary-container": "#120100",
+                            "surface": "#fdf9f4",
+                            "surface-bright": "#fdf9f4",
+                            "surface-variant": "#e6e2dd",
+                            "primary-fixed": "#ffdad2",
+                            "inverse-on-surface": "#f4f0eb",
+                            "primary-fixed-dim": "#ffb4a3",
+                            "on-secondary": "#ffffff",
+                            "outline": "#8a726c",
+                            "secondary-fixed": "#ffddaf",
+                            "surface-container": "#f1ede8",
+                            "on-surface-variant": "#56423d",
+                            "on-primary-fixed": "#3d0700",
+                            "on-secondary-fixed-variant": "#614000",
+                            "error-container": "#ffdad6",
+                            "on-tertiary": "#ffffff",
+                            "on-tertiary-container": "#110200",
+                            "on-secondary-fixed": "#281800",
+                            "tertiary-container": "#9f6a58",
+                            "on-error-container": "#93000a",
+                            "secondary-container": "#fdba49",
+                            "surface-dim": "#ddd9d5",
+                            "on-tertiary-fixed": "#331105"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "2xl": "1rem",
+                            "3xl": "1.5rem",
+                            "full": "9999px"
+                        },
+                        "spacing": {
+                            "container-max": "1280px",
+                            "margin-mobile": "16px",
+                            "margin-desktop": "40px",
+                            "base": "8px",
+                            "gutter": "24px"
+                        },
+                        "fontFamily": {
+                            "display-lg": ["\"Source Serif 4\""],
+                            "headline-sm": ["\"Source Serif 4\""],
+                            "headline-md": ["\"Source Serif 4\""],
+                            "body-lg": ["Plus Jakarta Sans"],
+                            "body-md": ["Plus Jakarta Sans"],
+                            "label-md": ["Plus Jakarta Sans"],
+                            "label-sm": ["Plus Jakarta Sans"],
+                            "title-lg": ["Plus Jakarta Sans"]
+                        }
+                    }
+                }
+            }
+        } catch (_e) {}
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(253, 249, 244, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .bento-card {
+            background-color: #ffffff;
+            border: 1px solid rgba(138, 114, 108, 0.15);
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px -10px rgba(160, 63, 40, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .bento-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px -5px rgba(160, 63, 40, 0.08);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f7f3ee;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ddc0ba;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8a726c;
+        }
+        /* Shimmer loading effect */
+        .shimmer {
+            background: linear-gradient(90deg, #f1ede8 25%, #e6e2dd 50%, #f1ede8 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body class="text-on-surface bg-surface-container-low min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-surface shadow-sm flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 w-full sticky top-0 z-50 glass-nav border-b border-outline-variant/30">
+        <div class="flex items-center gap-4">
+            <h1 class="font-headline-md text-2xl font-bold text-primary tracking-tight">Manzil</h1>
+            <nav class="hidden md:flex gap-6 ml-8">
+                <a href="#" class="font-label-md text-label-md text-primary font-semibold border-b-2 border-primary pb-1">Dashboard</a>
+                <a href="#" class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors px-2 py-1 rounded">Companies</a>
+                <a href="#" class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors px-2 py-1 rounded">Practice</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined text-on-surface-variant cursor-pointer p-2 hover:bg-surface-container-low rounded-full transition-all">notifications</span>
+            <span class="material-symbols-outlined text-on-surface-variant cursor-pointer p-2 hover:bg-surface-container-low rounded-full transition-all">account_circle</span>
+        </div>
+    </header>
+
+    <!-- Side Navigation (Desktop) -->
+    <aside class="hidden lg:flex flex-col h-full p-base border-r border-outline-variant/30 h-screen w-64 fixed left-0 top-0 pt-24 z-40 bg-surface-container">
+        <div class="px-4 mb-6">
+            <h2 class="font-label-md text-label-md font-bold text-on-surface-variant uppercase tracking-wider text-xs">Navigation</h2>
+        </div>
+        <nav class="flex flex-col gap-2 px-2">
+            <a href="#" class="flex items-center gap-3 p-3 bg-secondary-container text-on-secondary-container font-bold rounded-xl shadow-sm transition-transform active:scale-98">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="font-label-md text-label-md">Dashboard</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all">
+                <span class="material-symbols-outlined">business_center</span>
+                <span class="font-label-md text-label-md">Companies</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all">
+                <span class="material-symbols-outlined">code</span>
+                <span class="font-label-md text-label-md">Practice</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all">
+                <span class="material-symbols-outlined">menu_book</span>
+                <span class="font-label-md text-label-md">Resources</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all">
+                <span class="material-symbols-outlined">settings</span>
+                <span class="font-label-md text-label-md">Settings</span>
+            </a>
+        </nav>
+        <div class="mt-auto m-4 p-4 bg-primary-container/10 rounded-2xl border border-primary/20">
+            <p class="font-label-sm text-label-sm text-on-primary-fixed-variant mb-2 font-medium">Track your progress</p>
+            <button class="w-full bg-primary-container text-on-primary font-bold py-2 rounded-xl text-label-md transition-transform active:scale-95 hover:bg-primary-container/90 shadow-sm">View Roadmap</button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="lg:ml-64 px-margin-mobile md:px-margin-desktop py-8 pb-24">
+        <div class="max-w-container-max mx-auto mb-10">
+            
+            <!-- Dashboard Header & Global Search -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+                <div>
+                    <h2 class="font-headline-md text-3xl font-bold text-on-surface mb-2">Welcome back, Career Explorer</h2>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Your journey to the top tech companies starts here.</p>
+                </div>
+                <div class="relative w-full max-w-md">
+                    <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                    <input id="search-input" type="text" autocomplete="off" placeholder="Type company name (e.g. Google, Microsoft...)" 
+                           class="w-full pl-12 pr-10 py-3 bg-white border border-outline-variant/50 rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all text-label-md shadow-sm">
+                    
+                    <button id="clear-search" class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary hidden">
+                        <span class="material-symbols-outlined text-[20px]">close</span>
+                    </button>
+
+                    <!-- Autocomplete dropdown list -->
+                    <div id="autocomplete-list" class="absolute w-full mt-2 bg-white shadow-lg rounded-2xl max-h-60 overflow-y-auto hidden z-50 border border-outline-variant/30 py-2">
+                        <!-- Suggestions populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bento Grid Section -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+                
+                <!-- Company Spotlight (Wide Card) -->
+                <section id="company-spotlight-card" class="md:col-span-2 bento-card p-8 flex flex-col md:flex-row gap-8 items-center overflow-hidden relative">
+                    <div class="absolute top-0 right-0 p-4">
+                        <span class="bg-secondary-container/20 text-on-secondary-container px-3 py-1 rounded-full font-label-sm text-xs font-bold border border-secondary-container/30">Company Spotlight</span>
+                    </div>
+                    
+                    <!-- Logo / Badge Container -->
+                    <div class="w-32 h-32 flex-shrink-0 bg-surface-container-low rounded-3xl p-6 flex items-center justify-center border border-outline-variant/30 shadow-inner">
+                        <div id="company-logo-badge" class="w-20 h-20 rounded-2xl flex items-center justify-center text-4xl font-bold bg-primary-container/10 text-primary uppercase select-none">
+                            -
+                        </div>
+                    </div>
+                    
+                    <!-- Content Details -->
+                    <div class="flex-1 text-center md:text-left w-full">
+                        <div class="flex flex-col md:flex-row md:items-baseline md:gap-3 justify-center md:justify-start">
+                            <h3 id="company-name" class="font-headline-sm text-2xl font-bold text-primary mb-1">-</h3>
+                            <span id="company-domain" class="font-label-md text-xs text-secondary font-bold mb-4 md:mb-0">-</span>
+                        </div>
+                        
+                        <!-- Metadata Grid -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-2 mb-4 text-left border-y border-outline-variant/20 py-3">
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-on-surface-variant/70 tracking-wider">Established</span>
+                                <span id="company-established" class="font-body-md text-sm text-on-surface font-semibold block mt-0.5">-</span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-on-surface-variant/70 tracking-wider">Employees</span>
+                                <span id="company-employees" class="font-body-md text-sm text-on-surface font-semibold block mt-0.5">-</span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-on-surface-variant/70 tracking-wider">Locations</span>
+                                <span id="company-locations" class="font-body-md text-sm text-on-surface font-semibold block mt-0.5 truncate" title="-">-</span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] uppercase font-bold text-on-surface-variant/70 tracking-wider">Hiring Process</span>
+                                <span id="company-hiring" class="font-body-md text-sm text-on-surface font-semibold block mt-0.5 truncate" title="-">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Summary -->
+                        <div id="company-summary" class="font-body-md text-sm text-on-surface-variant mb-6 leading-relaxed text-left max-h-24 overflow-y-auto pr-1">
+                            Please search and select a company to retrieve LLM extracted profiles and insights.
+                        </div>
+                        
+                        <!-- Action buttons -->
+                        <div class="flex flex-wrap justify-center md:justify-start gap-3">
+                            <a id="btn-solve" href="#questions-section" class="bg-primary-container text-on-primary px-6 py-2.5 rounded-xl font-bold text-sm active:scale-95 transition-all hover:bg-primary-container/90 shadow-sm inline-block">
+                                Practice Questions
+                            </a>
+                            <button id="btn-llm-reextract" class="border border-outline text-on-surface-variant px-6 py-2.5 rounded-xl font-bold text-sm hover:bg-surface-container-high transition-all flex items-center gap-2">
+                                <span class="material-symbols-outlined text-[18px]">cached</span>
+                                Re-extract Profile
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Topic Distribution (Tall Card) -->
+                <section class="bento-card p-8 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-title-lg text-lg text-on-surface mb-6 flex items-center gap-2 font-bold">
+                            <span class="material-symbols-outlined text-primary">pie_chart</span>
+                            Topic Distribution
+                        </h3>
+                        <div id="topic-distribution-container" class="space-y-4">
+                            <div class="text-center py-8 text-on-surface-variant text-sm">
+                                Select a company to view the interview topic breakdown.
+                            </div>
+                        </div>
+                    </div>
+                    <p id="topic-distribution-footer" class="font-label-sm text-xs text-on-surface-variant italic mt-4 text-center">
+                        -
+                    </p>
+                </section>
+
+                <!-- Programmatic Questions Section (Full Width Table) -->
+                <section id="questions-section" class="md:col-span-3 bento-card overflow-hidden">
+                    <div class="p-8 border-b border-outline-variant/30 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-surface-container-low/30">
+                        <div>
+                            <h3 class="font-title-lg text-lg text-on-surface font-bold">
+                                Programmatic Questions (<span id="questions-count">0</span>)
+                            </h3>
+                            <p class="text-xs text-on-surface-variant mt-1">Real interview questions compiled in the database.</p>
+                        </div>
+                        <div class="flex w-full sm:w-auto gap-2 items-center">
+                            <div class="relative flex-1 sm:flex-initial">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">filter_alt</span>
+                                <input id="question-search" type="text" placeholder="Filter questions or topics..." 
+                                       class="w-full sm:w-64 pl-9 pr-8 py-2 bg-white border border-outline-variant/50 rounded-xl text-xs focus:ring-1 focus:ring-primary outline-none transition-all">
+                                <button id="clear-question-search" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary hidden">
+                                    <span class="material-symbols-outlined text-[16px]">close</span>
+                                </button>
+                            </div>
+                            <div class="flex border border-outline-variant/50 rounded-xl overflow-hidden bg-white">
+                                <button id="btn-filter-easy" class="px-3 py-2 text-xs font-bold hover:bg-surface-container-low text-green-700 transition-colors border-r border-outline-variant/20">E</button>
+                                <button id="btn-filter-medium" class="px-3 py-2 text-xs font-bold hover:bg-surface-container-low text-orange-700 transition-colors border-r border-outline-variant/20">M</button>
+                                <button id="btn-filter-hard" class="px-3 py-2 text-xs font-bold hover:bg-surface-container-low text-red-700 transition-colors">H</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-x-auto max-h-[500px] overflow-y-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-surface-container-high sticky top-0 z-10 border-b border-outline-variant/30">
+                                <tr>
+                                    <th class="px-8 py-4 font-label-md text-xs font-bold text-on-surface-variant uppercase tracking-wider">Question Title</th>
+                                    <th class="px-8 py-4 font-label-md text-xs font-bold text-on-surface-variant uppercase tracking-wider w-32">Difficulty</th>
+                                    <th class="px-8 py-4 font-label-md text-xs font-bold text-on-surface-variant uppercase tracking-wider w-28">Frequency</th>
+                                    <th class="px-8 py-4 font-label-md text-xs font-bold text-on-surface-variant uppercase tracking-wider">Topics</th>
+                                    <th class="px-8 py-4 font-label-md text-xs font-bold text-on-surface-variant uppercase tracking-wider w-36 text-right">Practice</th>
+                                </tr>
+                            </thead>
+                            <tbody id="questions-table-body" class="divide-y divide-outline-variant/30">
+                                <tr>
+                                    <td colspan="5" class="px-8 py-16 text-center text-on-surface-variant text-sm">
+                                        No questions loaded. Please search for a company above.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation Bar (Mobile Only) -->
+    <nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 lg:hidden bg-surface shadow-[0_-4px_10px_rgba(192,87,62,0.05)] rounded-t-xl border-t border-outline-variant/30">
+        <a class="flex flex-col items-center justify-center bg-primary-container text-on-primary rounded-full px-4 py-1.5 transition-transform" href="#">
+            <span class="material-symbols-outlined">home</span>
+            <span class="font-label-sm text-[10px] font-semibold">Home</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#search-input">
+            <span class="material-symbols-outlined">search</span>
+            <span class="font-label-sm text-[10px]">Explore</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors" href="#questions-section">
+            <span class="material-symbols-outlined">work</span>
+            <span class="font-label-sm text-[10px]">Jobs</span>
+        </a>
+    </nav>
+
+    <!-- UI Implementation Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            let allCompanies = [];
+            let currentCompanyId = null;
+            let currentQuestions = [];
+            let activeDifficultyFilter = null; // null | 'easy' | 'medium' | 'hard'
+
+            const searchInput = document.getElementById('search-input');
+            const clearSearchBtn = document.getElementById('clear-search');
+            const autocompleteList = document.getElementById('autocomplete-list');
+            const questionSearch = document.getElementById('question-search');
+            const clearQuestionSearchBtn = document.getElementById('clear-question-search');
+
+            // Fetch list of all companies for autocomplete
+            fetch('/api/companies')
+                .then(res => res.json())
+                .then(data => {
+                    allCompanies = data;
+                    // Preload Google (ID 165)
+                    loadCompany(165);
+                })
+                .catch(err => {
+                    console.error('Error fetching companies:', err);
+                });
+
+            // Autocomplete Search input handler
+            searchInput.addEventListener('input', () => {
+                const query = searchInput.value.trim().toLowerCase();
+                
+                if (query.length > 0) {
+                    clearSearchBtn.classList.remove('hidden');
+                } else {
+                    clearSearchBtn.classList.add('hidden');
+                }
+
+                if (query.length < 1) {
+                    autocompleteList.classList.add('hidden');
+                    return;
+                }
+
+                const matches = allCompanies.filter(c => 
+                    c.name.toLowerCase().includes(query)
+                ).slice(0, 10);
+
+                renderAutocomplete(matches);
+            });
+
+            // Autocomplete item selection
+            function renderAutocomplete(matches) {
+                autocompleteList.innerHTML = '';
+                if (matches.length === 0) {
+                    const emptyItem = document.createElement('div');
+                    emptyItem.className = 'px-4 py-3 text-sm text-on-surface-variant italic';
+                    emptyItem.innerText = 'No matching companies';
+                    autocompleteList.appendChild(emptyItem);
+                } else {
+                    matches.forEach(company => {
+                        const item = document.createElement('div');
+                        item.className = 'px-4 py-2.5 hover:bg-surface-container cursor-pointer transition-colors text-sm font-medium flex items-center gap-3 border-b border-outline-variant/10 last:border-b-0';
+                        
+                        // Icon badge for suggestion
+                        const initial = company.name.charAt(0).toUpperCase();
+                        item.innerHTML = `
+                            <span class="w-6 h-6 rounded bg-primary-container/10 text-primary flex items-center justify-center text-xs font-bold uppercase">${initial}</span>
+                            <span>${company.name}</span>
+                        `;
+                        
+                        item.addEventListener('click', () => {
+                            searchInput.value = company.name;
+                            autocompleteList.classList.add('hidden');
+                            loadCompany(company.id);
+                        });
+                        autocompleteList.appendChild(item);
+                    });
+                }
+                autocompleteList.classList.remove('hidden');
+            }
+
+            // Hide suggestions on click outside
+            document.addEventListener('click', (e) => {
+                if (e.target !== searchInput && e.target !== autocompleteList) {
+                    autocompleteList.classList.add('hidden');
+                }
+            });
+
+            // Handle enter key in search
+            searchInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    const query = searchInput.value.trim().toLowerCase();
+                    const match = allCompanies.find(c => c.name.toLowerCase() === query) ||
+                                  allCompanies.find(c => c.name.toLowerCase().includes(query));
+                    if (match) {
+                        searchInput.value = match.name;
+                        autocompleteList.classList.add('hidden');
+                        loadCompany(match.id);
+                    }
+                }
+            });
+
+            // Clear search
+            clearSearchBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                clearSearchBtn.classList.add('hidden');
+                autocompleteList.classList.add('hidden');
+                searchInput.focus();
+            });
+
+            // Load single company data
+            function loadCompany(id, forceReextract = false) {
+                currentCompanyId = id;
+                showLoadingState();
+
+                const url = forceReextract ? `/api/company/${id}?force_reextract=true` : `/api/company/${id}`;
+
+                fetch(url)
+                    .then(res => res.json())
+                    .then(data => {
+                        renderCompanySpotlight(data);
+                        renderTopicDistribution(data.topic_distribution, data.questions.length);
+                        currentQuestions = data.questions;
+                        renderQuestions(currentQuestions);
+                        
+                        // Clear question filters
+                        questionSearch.value = '';
+                        clearQuestionSearchBtn.classList.add('hidden');
+                        activeDifficultyFilter = null;
+                        updateDifficultyFilterUI();
+                    })
+                    .catch(err => {
+                        console.error('Error loading company data:', err);
+                        renderErrorState();
+                    });
+            }
+
+            // Button trigger for LLM re-extraction
+            document.getElementById('btn-llm-reextract').addEventListener('click', () => {
+                if (currentCompanyId) {
+                    loadCompany(currentCompanyId, true);
+                }
+            });
+
+            // Show loading skeleton
+            function showLoadingState() {
+                // Spotlight Skeleton
+                document.getElementById('company-name').className = 'shimmer h-8 w-48 rounded-lg mb-2';
+                document.getElementById('company-name').innerText = '';
+                document.getElementById('company-domain').className = 'shimmer h-4 w-28 rounded-md';
+                document.getElementById('company-domain').innerText = '';
+                document.getElementById('company-logo-badge').className = 'w-20 h-20 rounded-2xl shimmer';
+                document.getElementById('company-logo-badge').innerText = '';
+
+                document.getElementById('company-established').className = 'shimmer h-4 w-12 rounded mt-1';
+                document.getElementById('company-established').innerText = '';
+                document.getElementById('company-employees').className = 'shimmer h-4 w-16 rounded mt-1';
+                document.getElementById('company-employees').innerText = '';
+                document.getElementById('company-locations').className = 'shimmer h-4 w-20 rounded mt-1';
+                document.getElementById('company-locations').innerText = '';
+                document.getElementById('company-locations').title = '';
+                document.getElementById('company-hiring').className = 'shimmer h-4 w-24 rounded mt-1';
+                document.getElementById('company-hiring').innerText = '';
+                document.getElementById('company-hiring').title = '';
+
+                document.getElementById('company-summary').innerHTML = `
+                    <div class="shimmer h-4 w-full rounded mb-2"></div>
+                    <div class="shimmer h-4 w-5/6 rounded mb-2"></div>
+                    <div class="shimmer h-4 w-4/5 rounded"></div>
+                `;
+
+                // Topic distribution skeleton
+                const topicContainer = document.getElementById('topic-distribution-container');
+                topicContainer.innerHTML = `
+                    <div class="space-y-4 py-2">
+                        <div class="shimmer h-4 w-3/4 rounded"></div>
+                        <div class="shimmer h-3 w-full rounded"></div>
+                        <div class="shimmer h-4 w-2/3 rounded"></div>
+                        <div class="shimmer h-3 w-full rounded"></div>
+                    </div>
+                `;
+                document.getElementById('topic-distribution-footer').innerText = 'Extracting info...';
+
+                // Questions skeleton
+                const tableBody = document.getElementById('questions-table-body');
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="px-8 py-16 text-center text-on-surface-variant text-sm">
+                            <span class="inline-block animate-spin border-2 border-primary border-t-transparent rounded-full w-5 h-5 mr-2 align-middle"></span>
+                            Loading interview questions...
+                        </td>
+                    </tr>
+                `;
+                document.getElementById('questions-count').innerText = '0';
+            }
+
+            function renderErrorState() {
+                document.getElementById('company-name').className = 'font-headline-sm text-2xl font-bold text-error mb-1';
+                document.getElementById('company-name').innerText = 'Error';
+                document.getElementById('company-summary').innerText = 'Failed to load company details. Check database connection or server logs.';
+                document.getElementById('questions-table-body').innerHTML = `
+                    <tr>
+                        <td colspan="4" class="px-8 py-16 text-center text-error font-medium text-sm">
+                            An error occurred while fetching company data.
+                        </td>
+                    </tr>
+                `;
+            }
+
+            // Populate Company Spotlight Card
+            function renderCompanySpotlight(data) {
+                // Reset classes
+                document.getElementById('company-name').className = 'font-headline-sm text-2xl font-bold text-primary mb-1';
+                document.getElementById('company-domain').className = 'font-label-md text-xs text-secondary font-bold mb-4 md:mb-0';
+                document.getElementById('company-logo-badge').className = 'w-20 h-20 rounded-2xl flex items-center justify-center text-4xl font-bold bg-primary-container/10 text-primary uppercase select-none';
+
+                document.getElementById('company-established').className = 'font-body-md text-sm text-on-surface font-semibold block mt-0.5';
+                document.getElementById('company-employees').className = 'font-body-md text-sm text-on-surface font-semibold block mt-0.5';
+                document.getElementById('company-locations').className = 'font-body-md text-sm text-on-surface font-semibold block mt-0.5 truncate';
+                document.getElementById('company-hiring').className = 'font-body-md text-sm text-on-surface font-semibold block mt-0.5 truncate';
+
+                // Set content
+                const name = data.company_name;
+                document.getElementById('company-name').innerText = name;
+                document.getElementById('company-domain').innerText = data.business_domain || 'Tech • Global';
+                document.getElementById('company-logo-badge').innerText = name.charAt(0);
+                
+                document.getElementById('company-established').innerText = data.established || 'Unknown';
+                document.getElementById('company-employees').innerText = data.employees || 'Unknown';
+                
+                const locs = data.locations || 'Unknown';
+                document.getElementById('company-locations').innerText = locs;
+                document.getElementById('company-locations').title = locs;
+                
+                const hiring = data.hiring_proces || 'Standard Process';
+                document.getElementById('company-hiring').innerText = hiring;
+                document.getElementById('company-hiring').title = hiring;
+
+                // Format summary description
+                let summaryHTML = '';
+                if (data.generic_information) {
+                    const bullets = data.generic_information.split(',').map(b => b.trim()).filter(b => b.length > 0);
+                    if (bullets.length > 1) {
+                        summaryHTML = '<ul class="list-disc pl-5 space-y-1">';
+                        bullets.forEach(bullet => {
+                            summaryHTML += `<li>${bullet}</li>`;
+                        });
+                        summaryHTML += '</ul>';
+                    } else {
+                        summaryHTML = `<p>${data.generic_information}</p>`;
+                    }
+                } else {
+                    summaryHTML = '<p class="italic text-on-surface-variant/70">No overview points generated yet. Click "Re-extract Profile" to run LLM agent extraction.</p>';
+                }
+                document.getElementById('company-summary').innerHTML = summaryHTML;
+            }
+
+            // Render Topic Bars
+            function renderTopicDistribution(topics, totalQuestionsCount) {
+                const container = document.getElementById('topic-distribution-container');
+                container.innerHTML = '';
+
+                if (!topics || topics.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-8 text-on-surface-variant text-sm">
+                            No topic data available for this company.
+                        </div>
+                    `;
+                    document.getElementById('topic-distribution-footer').innerText = '-';
+                    return;
+                }
+
+                // Autumn Palette Progress Bar colors
+                const barColors = ['bg-primary-container', 'bg-secondary-container', 'bg-tertiary-container', 'bg-outline'];
+
+                topics.slice(0, 5).forEach((item, index) => {
+                    const colorClass = barColors[index % barColors.length];
+                    const barRow = document.createElement('div');
+                    barRow.className = 'group';
+                    barRow.innerHTML = `
+                        <div class="flex justify-between mb-1.5">
+                            <span class="font-label-md text-xs font-semibold text-on-surface">${item.topic}</span>
+                            <span class="font-label-md text-xs font-bold text-primary">${item.percentage}%</span>
+                        </div>
+                        <div class="h-2.5 w-full bg-surface-container-highest rounded-full overflow-hidden shadow-inner">
+                            <div class="h-full ${colorClass} rounded-full transition-all duration-1000 ease-out" style="width: 0%"></div>
+                        </div>
+                    `;
+                    container.appendChild(barRow);
+
+                    // Animate width expansion
+                    setTimeout(() => {
+                        barRow.querySelector('.h-full').style.width = `${item.percentage}%`;
+                    }, 50);
+                });
+
+                document.getElementById('topic-distribution-footer').innerText = 
+                    `Based on ${totalQuestionsCount} database records.`;
+            }
+
+            // Render Questions List in the table
+            function renderQuestions(questions) {
+                const tableBody = document.getElementById('questions-table-body');
+                tableBody.innerHTML = '';
+                document.getElementById('questions-count').innerText = questions.length;
+
+                if (questions.length === 0) {
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="5" class="px-8 py-16 text-center text-on-surface-variant text-sm">
+                                No interview questions matching your criteria.
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                questions.forEach(q => {
+                    const row = document.createElement('tr');
+                    row.className = 'hover:bg-surface-container-low transition-colors group';
+
+                    // Difficulty styling
+                    let diffClass = 'bg-gray-100 text-gray-700';
+                    const diffText = q.difficulty || 'Medium';
+                    if (diffText.toLowerCase() === 'easy') {
+                        diffClass = 'bg-green-100 text-green-700';
+                    } else if (diffText.toLowerCase() === 'medium') {
+                        diffClass = 'bg-orange-100 text-orange-700';
+                    } else if (diffText.toLowerCase() === 'hard') {
+                        diffClass = 'bg-red-100 text-red-700';
+                    }
+
+                    // Topics badges markup
+                    let topicsHTML = '';
+                    if (q.topics && q.topics.length > 0) {
+                        q.topics.forEach(topic => {
+                            topicsHTML += `<span class="px-2 py-0.5 bg-surface-container-highest text-on-surface-variant rounded text-[10px] font-bold uppercase tracking-wider mr-1.5 mb-1 inline-block">${topic}</span>`;
+                        });
+                    } else {
+                        topicsHTML = '<span class="text-xs text-on-surface-variant/50">-</span>';
+                    }
+
+                    // Solve link (default to Leetcode search if specific link is missing)
+                    const solveLink = q.link || `https://leetcode.com/problemset/all/?search=${encodeURIComponent(q.title)}`;
+
+                    // Format frequency display
+                    const freqText = q.frequency !== null && q.frequency !== undefined ? `${q.frequency}%` : '-';
+
+                    row.innerHTML = `
+                        <td class="px-8 py-5">
+                            <span class="font-label-md text-sm text-on-surface font-bold group-hover:text-primary transition-colors">${q.title}</span>
+                        </td>
+                        <td class="px-8 py-5">
+                            <span class="px-2.5 py-1 rounded-full font-label-sm text-xs font-bold ${diffClass}">${diffText}</span>
+                        </td>
+                        <td class="px-8 py-5">
+                            <span class="font-label-md text-sm text-on-surface font-semibold">${freqText}</span>
+                        </td>
+                        <td class="px-8 py-5">
+                            <div class="flex flex-wrap max-w-sm">
+                                ${topicsHTML}
+                            </div>
+                        </td>
+                        <td class="px-8 py-5 text-right">
+                            <a class="inline-flex items-center gap-1.5 text-primary hover:text-primary-container font-bold text-xs group-hover:translate-x-0.5 transition-transform" 
+                               href="${solveLink}" target="_blank">
+                                Solve
+                                <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                            </a>
+                        </td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            }
+
+            // Question Search/Filtering
+            questionSearch.addEventListener('input', () => {
+                const query = questionSearch.value.trim().toLowerCase();
+                
+                if (query.length > 0) {
+                    clearQuestionSearchBtn.classList.remove('hidden');
+                } else {
+                    clearQuestionSearchBtn.classList.add('hidden');
+                }
+
+                applyFilters();
+            });
+
+            clearQuestionSearchBtn.addEventListener('click', () => {
+                questionSearch.value = '';
+                clearQuestionSearchBtn.classList.add('hidden');
+                applyFilters();
+                questionSearch.focus();
+            });
+
+            // Difficulty buttons click
+            document.getElementById('btn-filter-easy').addEventListener('click', () => toggleDifficulty('easy'));
+            document.getElementById('btn-filter-medium').addEventListener('click', () => toggleDifficulty('medium'));
+            document.getElementById('btn-filter-hard').addEventListener('click', () => toggleDifficulty('hard'));
+
+            function toggleDifficulty(diff) {
+                if (activeDifficultyFilter === diff) {
+                    activeDifficultyFilter = null;
+                } else {
+                    activeDifficultyFilter = diff;
+                }
+                updateDifficultyFilterUI();
+                applyFilters();
+            }
+
+            function updateDifficultyFilterUI() {
+                const btnEasy = document.getElementById('btn-filter-easy');
+                const btnMed = document.getElementById('btn-filter-medium');
+                const btnHard = document.getElementById('btn-filter-hard');
+
+                btnEasy.className = 'px-3 py-2 text-xs font-bold hover:bg-surface-container-low text-green-700 transition-colors border-r border-outline-variant/20 ' + 
+                                    (activeDifficultyFilter === 'easy' ? 'bg-green-50 font-black ring-1 ring-inset ring-green-600/20' : '');
+                btnMed.className = 'px-3 py-2 text-xs font-bold hover:bg-surface-container-low text-orange-700 transition-colors border-r border-outline-variant/20 ' + 
+                                   (activeDifficultyFilter === 'medium' ? 'bg-orange-50 font-black ring-1 ring-inset ring-orange-600/20' : '');
+                btnHard.className = 'px-3 py-2 text-xs font-bold hover:bg-surface-container-low text-red-700 transition-colors ' + 
+                                    (activeDifficultyFilter === 'hard' ? 'bg-red-50 font-black ring-1 ring-inset ring-red-600/20' : '');
+            }
+
+            function applyFilters() {
+                const searchQuery = questionSearch.value.trim().toLowerCase();
+                let filtered = currentQuestions;
+
+                // Apply search filter (title or topics match)
+                if (searchQuery.length > 0) {
+                    filtered = filtered.filter(q => 
+                        q.title.toLowerCase().includes(searchQuery) ||
+                        (q.topics && q.topics.some(t => t.toLowerCase().includes(searchQuery)))
+                    );
+                }
+
+                // Apply difficulty filter
+                if (activeDifficultyFilter) {
+                    filtered = filtered.filter(q => 
+                        q.difficulty && q.difficulty.toLowerCase() === activeDifficultyFilter
+                    );
+                }
+
+                renderQuestions(filtered);
+            }
+        });
+    </script>
+</body>
+</html>

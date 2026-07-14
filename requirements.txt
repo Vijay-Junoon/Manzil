@@ -1,0 +1,10 @@
+groq
+langchain
+langgraph
+langchain-groq
+dotenv
+psycopg2-binary
+pandas
+redis
+fastapi
+uvicorn
